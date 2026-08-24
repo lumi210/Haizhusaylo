@@ -1,0 +1,252 @@
+/* ============================================================
+   Saylo Web Studio — Modules
+   ============================================================ */
+
+/* ---- Explore hero ---- */
+.explore-hero {
+  padding: var(--sp-8);
+  border-radius: var(--r-xl);
+  margin-bottom: var(--sp-6);
+  background:
+    radial-gradient(600px 300px at 80% 0%, rgba(255, 95, 158, 0.18), transparent 60%),
+    radial-gradient(500px 300px at 10% 100%, rgba(79, 124, 255, 0.16), transparent 55%),
+    var(--bg-2);
+  border: 1px solid var(--line-1);
+  position: relative;
+  overflow: hidden;
+}
+.explore-hero h1 {
+  font-size: var(--fs-34);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  max-width: 560px;
+}
+.explore-hero p {
+  color: var(--text-2);
+  margin-top: var(--sp-2);
+  max-width: 480px;
+  font-size: var(--fs-15);
+}
+.explore-hero-actions {
+  display: flex;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+}
+
+/* ---- Create screen ---- */
+.create-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--sp-5);
+}
+.create-card {
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: 180px;
+  cursor: pointer;
+}
+.create-card .create-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-22);
+}
+.create-card h3 {
+  font-size: var(--fs-18);
+  font-weight: 700;
+}
+.create-card p {
+  font-size: var(--fs-13);
+  color: var(--text-3);
+  line-height: 1.6;
+}
+
+/* ---- Memory book ---- */
+.memory-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  max-width: 680px;
+  margin: 0 auto;
+}
+.memory-card {
+  padding: var(--sp-5);
+  display: flex;
+  gap: var(--sp-4);
+  align-items: flex-start;
+}
+.memory-type-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--love-soft);
+  color: var(--love-1);
+}
+.memory-content {
+  flex: 1;
+}
+.memory-content p {
+  color: var(--text-2);
+  font-size: var(--fs-14);
+  line-height: 1.7;
+}
+.memory-content .memory-label {
+  font-size: var(--fs-12);
+  color: var(--text-4);
+  margin-bottom: 2px;
+}
+
+/* ---- Premium strip ---- */
+.premium-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5);
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, rgba(255, 95, 158, 0.14), rgba(139, 92, 246, 0.14));
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  margin-bottom: var(--sp-5);
+}
+.premium-strip .crown {
+  color: #fbbf24;
+}
+.premium-strip-title {
+  font-weight: 700;
+  font-size: var(--fs-15);
+  flex: 1;
+}
+.premium-strip-sub {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+/* ---- Typing carets ---- */
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 18px;
+  margin-left: 2px;
+  background: var(--text-2);
+  animation: caret-blink 1s steps(1) infinite;
+  vertical-align: -3px;
+  border-radius: 1px;
+}
+@keyframes caret-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+/* ---- User profile popover ---- */
+.popover {
+  position: fixed;
+  z-index: 60;
+  width: 260px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--sp-4);
+  animation: pop-in 0.2s var(--ease-bounce) both;
+}
+.popover-user {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+.popover-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 9px 10px;
+  border-radius: var(--r-md);
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: var(--fs-14);
+}
+.popover-item:hover {
+  background: var(--bg-3);
+  color: var(--text-1);
+}
+
+/* ---- Voice settings ---- */
+.voice-row {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.voice-pill {
+  padding: 7px 14px;
+  border-radius: var(--r-full);
+  background: var(--bg-3);
+  border: 1px solid var(--line-1);
+  font-size: var(--fs-13);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all 0.15s var(--ease);
+}
+.voice-pill:hover {
+  color: var(--text-1);
+}
+.voice-pill.active {
+  background: var(--accent-soft);
+  border-color: rgba(139, 92, 246, 0.45);
+  color: var(--text-1);
+}
+
+/* ---- Markdown-ish styling inside AI bubbles ---- */
+.msg-bubble b,
+.msg-bubble strong {
+  font-weight: 700;
+  color: var(--text-1);
+}
+.msg-bubble em {
+  font-style: italic;
+}
+.msg-bubble .emoji {
+  font-style: normal;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1200px) {
+  .char-grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .chat-header {
+    padding: var(--sp-3);
+  }
+  .chat-messages {
+    padding: var(--sp-4) var(--sp-3);
+  }
+  .composer-wrap {
+    padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  }
+  .msg-bubble {
+    font-size: var(--fs-14);
+  }
+  .explore-hero h1 {
+    font-size: var(--fs-24);
+  }
+  .page-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+  .wallet-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
